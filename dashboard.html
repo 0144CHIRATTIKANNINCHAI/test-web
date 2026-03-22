@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudShield — View request metadata, IP information, headers, and connection analysis.">
+  <title>CloudShield — Request Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">🛡️</div>
+      <span>CloudShield</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/test.html">Test</a></li>
+      <li><a href="/dashboard.html" class="active">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-clock" id="navClock">--:--:--</span>
+      <div class="nav-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="section-header animate-in" style="margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2>📊 Request Dashboard</h2>
+            <p>Real-time analysis of your connection metadata and request headers</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary" id="btnRefresh" onclick="refreshData()">↻ Refresh</button>
+            <button class="btn btn-secondary" id="btnAutoRefresh" onclick="toggleAutoRefresh()">Auto: Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection Info Cards -->
+      <div class="grid-4 animate-in" style="margin-bottom: 2rem;">
+        <div class="card stat-card">
+          <div class="card-icon orange" style="margin: 0 auto 0.75rem;">🌐</div>
+          <div class="card-value" id="dashIp" style="font-size: 1.1rem;">
+            <div class="skeleton skeleton-text" style="width: 120px; margin: 0 auto;"></div>
+          </div>
+          <div class="card-label">IP Address</div>
+        </div>
+        <div class="card stat-card">
+          <div class="card-icon blue" style="margin: 0 auto 0.75rem;">🖥️</div>
+          <div class="card-value" id="dashPlatform" style="font-size: 1.1rem;">
+            <div class="skeleton skeleton-text" style="width: 80px; margin: 0 auto;"></div>
+          </div>
+          <div class="card-label">Platform</div>
+        </div>
+        <div class="card stat-card">
+          <div class="card-icon green" style="margin: 0 auto 0.75rem;">🔗</div>
+          <div class="card-value" id="dashProtocol" style="font-size: 1.1rem;">
+            <div class="skeleton skeleton-text" style="width: 60px; margin: 0 auto;"></div>
+          </div>
+          <div class="card-label">Protocol</div>
+        </div>
+        <div class="card stat-card">
+          <div class="card-icon red" style="margin: 0 auto 0.75rem;">⏱️</div>
+          <div class="card-value" id="dashTimestamp" style="font-size: 1.1rem;">
+            <div class="skeleton skeleton-text" style="width: 100px; margin: 0 auto;"></div>
+          </div>
+          <div class="card-label">Last Refresh</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- User Agent Card -->
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">🖥️ User Agent</div>
+          </div>
+          <div class="response-panel" id="dashUserAgent">
+            <div class="skeleton skeleton-text full"></div>
+            <div class="skeleton skeleton-text" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <!-- Connection Details -->
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">🔌 Connection Details</div>
+          </div>
+          <div id="dashConnectionInfo">
+            <div class="info-item">
+              <span class="info-label">IP Address</span>
+              <span class="info-value" id="connIp"><span class="skeleton skeleton-text" style="width: 120px; display: inline-block;"></span></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Host</span>
+              <span class="info-value" id="connHost"><span class="skeleton skeleton-text" style="width: 150px; display: inline-block;"></span></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Protocol</span>
+              <span class="info-value" id="connProtocol"><span class="skeleton skeleton-text" style="width: 60px; display: inline-block;"></span></span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Method</span>
+              <span class="info-value" id="connMethod"><span class="skeleton skeleton-text" style="width: 40px; display: inline-block;"></span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Headers Table -->
+      <section style="margin-top: 2rem;">
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">📋 Request Headers</div>
+            <span class="status-badge online" id="headerCount">Loading...</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table" id="headersTable">
+              <thead>
+                <tr>
+                  <th style="width: 30%;">Header Name</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="headersBody">
+                <tr>
+                  <td colspan="2">
+                    <div class="skeleton skeleton-text full"></div>
+                    <div class="skeleton skeleton-text full"></div>
+                    <div class="skeleton skeleton-text" style="width: 70%;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Raw JSON -->
+      <section style="margin-top: 2rem;">
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">{ } Raw Response</div>
+            <button class="btn btn-sm btn-secondary" onclick="copyRawJson()">📋 Copy</button>
+          </div>
+          <div class="response-panel" id="rawJsonPanel">
+            <span style="color: var(--text-muted);">Loading raw response data...</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer animate-in">
+        <p>CloudShield Security Testing Platform &copy; 2026 — For authorized testing purposes only.</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

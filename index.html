@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloudflare Security Testing Platform — Analyze, test, and validate your web application security posture.">
+  <title>CloudShield — Security Testing Platform</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">🛡️</div>
+      <span>CloudShield</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/test.html">Test</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-clock" id="navClock">--:--:--</span>
+      <div class="nav-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero animate-in">
+        <div class="hero-badge">
+          <span>🔒</span>
+          <span>Security Testing Platform v2.4</span>
+        </div>
+        <h1>Cloud Security<br><span>Testing & Analysis</span></h1>
+        <p>Test your web application against real-world attack vectors. Analyze WAF rules, detect misconfigurations, and validate security posture in real time.</p>
+        <div class="hero-actions">
+          <a href="/test.html" class="btn btn-primary btn-lg">Start Testing →</a>
+          <a href="/dashboard.html" class="btn btn-secondary btn-lg">View Dashboard</a>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-row">
+        <div class="card stat-card animate-in">
+          <div class="card-value" id="statRequests">—</div>
+          <div class="card-label">Total Requests</div>
+        </div>
+        <div class="card stat-card animate-in">
+          <div class="card-value" id="statUptime">99.9%</div>
+          <div class="card-label">Uptime</div>
+        </div>
+        <div class="card stat-card animate-in">
+          <div class="card-value" id="statLatency">—</div>
+          <div class="card-label">Avg Latency</div>
+        </div>
+        <div class="card stat-card animate-in">
+          <div class="card-value">
+            <span class="status-badge online" id="systemStatus">● Online</span>
+          </div>
+          <div class="card-label">System Status</div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section>
+        <div class="section-header animate-in">
+          <h2>Platform Capabilities</h2>
+          <p>Comprehensive tools for security analysis and vulnerability testing</p>
+        </div>
+        <div class="grid-3">
+          <div class="card feature-card animate-in">
+            <div class="feature-icon card-icon orange">🔍</div>
+            <h3>Payload Testing</h3>
+            <p>Send custom payloads to test WAF rules and input validation. Supports XSS, SQLi, and command injection testing vectors.</p>
+          </div>
+          <div class="card feature-card animate-in">
+            <div class="feature-icon card-icon blue">📊</div>
+            <h3>Request Analysis</h3>
+            <p>Inspect HTTP headers, IP addresses, user agents, and other metadata from incoming requests in real time.</p>
+          </div>
+          <div class="card feature-card animate-in">
+            <div class="feature-icon card-icon green">🔐</div>
+            <h3>Auth Testing</h3>
+            <p>Test authentication endpoints for brute force vulnerability, credential stuffing, and session management weaknesses.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- API Endpoints -->
+      <section style="margin-top: 3rem;">
+        <div class="section-header animate-in">
+          <h2>Available Endpoints</h2>
+          <p>API endpoints available for security testing</p>
+        </div>
+        <div class="grid-3">
+          <div class="card endpoint-card animate-in">
+            <span class="endpoint-method get">GET</span>
+            <div class="endpoint-path">/api/info</div>
+            <div class="endpoint-desc">Returns visitor IP, user agent, and all request headers</div>
+          </div>
+          <div class="card endpoint-card animate-in">
+            <span class="endpoint-method get">GET</span>
+            <div class="endpoint-path">/api/search?q=</div>
+            <div class="endpoint-desc">Search endpoint that reflects query parameter in response</div>
+          </div>
+          <div class="card endpoint-card animate-in">
+            <span class="endpoint-method post">POST</span>
+            <div class="endpoint-path">/api/login</div>
+            <div class="endpoint-desc">Authentication endpoint accepting username and password</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer animate-in">
+        <p>CloudShield Security Testing Platform &copy; 2026 — For authorized testing purposes only.</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

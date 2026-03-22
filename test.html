@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudShield — Send custom payloads and test WAF rules against security endpoints.">
+  <title>CloudShield — Payload Testing</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">🛡️</div>
+      <span>CloudShield</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/test.html" class="active">Test</a></li>
+      <li><a href="/dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-clock" id="navClock">--:--:--</span>
+      <div class="nav-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="section-header animate-in" style="margin-bottom: 2rem;">
+        <h2>🔍 Payload Testing Console</h2>
+        <p>Send custom payloads to test endpoint responses and WAF behavior</p>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- Search Test -->
+        <div class="card animate-in">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Search Endpoint Test</div>
+              <div class="card-subtitle">GET /api/search?q=</div>
+            </div>
+            <span class="endpoint-method get">GET</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="searchPayload">Payload Input</label>
+            <textarea class="form-textarea" id="searchPayload" placeholder="Enter your test payload here...&#10;&#10;Try: <script>alert('XSS')</script>&#10;Try: &quot; OR 1=1 --&#10;Try: {{7*7}}"></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 1rem;">
+            <button class="btn btn-primary" id="btnSendSearch" onclick="sendSearch()">Send Payload →</button>
+            <button class="btn btn-secondary" id="btnClearSearch" onclick="clearSearch()">Clear</button>
+          </div>
+          <div class="form-label">Response Output</div>
+          <div class="response-panel" id="searchResponse">
+            <span style="color: var(--text-muted);">Response will appear here...</span>
+          </div>
+        </div>
+
+        <!-- Login Test -->
+        <div class="card animate-in">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Authentication Endpoint Test</div>
+              <div class="card-subtitle">POST /api/login</div>
+            </div>
+            <span class="endpoint-method post">POST</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">Username</label>
+            <input type="text" class="form-input" id="loginUsername" placeholder="admin">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="text" class="form-input" id="loginPassword" placeholder="password123">
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 1rem;">
+            <button class="btn btn-danger" id="btnSendLogin" onclick="sendLogin()">Test Login →</button>
+            <button class="btn btn-secondary" id="btnClearLogin" onclick="clearLogin()">Clear</button>
+          </div>
+          <div class="form-label">Response Output</div>
+          <div class="response-panel" id="loginResponse">
+            <span style="color: var(--text-muted);">Login response will appear here...</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Payloads -->
+      <section style="margin-top: 2rem;">
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">⚡ Quick Test Payloads</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Click any payload below to auto-fill the search input:
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="quickPayloads">
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="<script>alert('XSS')</script>">XSS Script Tag</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="<img src=x onerror=alert(1)>">XSS Image Tag</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="<svg onload=alert('SVG')>">XSS SVG</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="javascript:alert(document.cookie)">JS Protocol</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="' OR '1'='1' --">SQL Injection</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="{{7*7}}">Template Injection</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="<iframe src='javascript:alert(1)'>">Iframe Injection</button>
+            <button class="btn btn-sm btn-secondary quick-payload" data-payload="&lt;b&gt;Bold Test&lt;/b&gt;">HTML Injection</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Request History -->
+      <section style="margin-top: 2rem;">
+        <div class="card animate-in">
+          <div class="card-header">
+            <div class="card-title">📋 Request History</div>
+            <button class="btn btn-sm btn-secondary" onclick="clearHistory()">Clear</button>
+          </div>
+          <div style="overflow-x: auto;">
+            <table class="data-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Endpoint</th>
+                  <th>Status</th>
+                  <th>Payload</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr>
+                  <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">No requests yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer animate-in">
+        <p>CloudShield Security Testing Platform &copy; 2026 — For authorized testing purposes only.</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/test.js"></script>
+</body>
+</html>
